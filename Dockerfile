@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 
 # Expose the port the app runs on
-EXPOSE 5000
+EXPOSE 80
 
 # Command to run the application
-CMD ["python", "src/container_service/app.py"]
+CMD ["uvicorn", "src.container_service.app:app", "--host", "0.0.0.0", "--port", "80"]
