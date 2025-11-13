@@ -1,17 +1,11 @@
-from flask import Flask
+from fastapi import FastAPI
+from .routers import container, resource
 
-def create_app():
-    app = Flask(__name__)
+app = FastAPI()
 
-    # Load configuration from environment variables or config files
-    app.config.from_envvar('APP_CONFIG', silent=True)
+app.include_router(container.router)
+app.include_router(resource.router)
 
-    # Register blueprints or routes
-    from .router import main as main_blueprint
-    app.register_blueprint(main_blueprint)
-
-    return app
-
-if __name__ == '__main__':
-    app = create_app()
-    app.run(host='0.0.0.0', port=5000)
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to the Container Service API"}
